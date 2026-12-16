@@ -1,0 +1,25 @@
+runbook_id,route,title,signal_features,guidance
+RB01,routine,Normal queue baseline,request_rate;failure_fraction,Request rate stays in the usual band across windows and failures stay near zero. No action; keep monitoring.
+RB02,routine,Small natural fluctuation,request_rate_change,Window-to-window rate changes of a few tenths of a request per second are normal. Do not page anyone.
+RB03,routine,Isolated failures,failure_fraction,Failure fraction below about 2 percent with no growth across windows. Note it and continue; no escalation.
+RB04,routine,Quiet-period dip,request_rate_change,A slightly lower rate than the previous window with unchanged failures is usually time-of-day variation.
+RB05,routine,Scheduled housekeeping,failure_fraction,A brief minor failure uptick during a maintenance slot is expected. Confirm against the maintenance schedule.
+RB06,routine,Baseline review,request_rate,Compare each queue's request rate with its baseline during the weekly review. No incident needed.
+RB07,routine,Counter sanity check,requests;failures,"Before routing, confirm counts are non-negative and failures never exceed requests."
+RB08,routine,Routine closure note,requests;failures,Record the route as routine traffic together with the window counts that support it.
+RB09,demand_spike,Sudden rate rise,request_rate,"Request rate well above baseline (roughly 1.5 times or more) while failures stay low is a demand spike, not a fault."
+RB10,demand_spike,Check capacity headroom,request_rate,Confirm worker pool size and queue depth can absorb the higher rate.
+RB11,demand_spike,Scale out consumers,request_rate,"If the elevated rate holds for two consecutive windows, add consumers for the queue."
+RB12,demand_spike,Identify the traffic source,request_rate,Look for a scheduled promotion or bulk job that explains the extra traffic.
+RB13,demand_spike,Throttle low-priority clients,request_rate,"If latency starts to grow, temporarily rate-limit low-priority callers."
+RB14,demand_spike,Separate spike from failure,request_rate;failure_fraction,"High rate with a low failure fraction needs capacity, not a rollback. Do not revert releases."
+RB15,demand_spike,Mark the onset,request_rate_change,A large positive change from the previous window marks the spike onset. Record the window time.
+RB16,demand_spike,Spike close-out,request_rate,"When the rate returns near baseline for two windows, scale back and record the peak rate."
+RB17,repeated_failure,Elevated failure fraction,failure_fraction,A failure fraction above about 10 percent in a window needs investigation.
+RB18,repeated_failure,Failures persist across windows,failure_fraction,A high failure fraction in two or more consecutive windows marks a repeated failure.
+RB19,repeated_failure,Check recent changes,failure_fraction_change,Compare the onset window with the latest release or configuration change.
+RB20,repeated_failure,Inspect dependencies,failure_fraction,Verify connectivity and health of the downstream services and database the queue depends on.
+RB21,repeated_failure,Group error samples,failures,Group the failed requests by error code to find a shared cause.
+RB22,repeated_failure,Restart or roll back,failure_fraction,"If one faulty component is isolated, restart it or roll back its last change."
+RB23,repeated_failure,Escalate after three windows,failure_fraction,Failures lasting past three windows go to the on-call owner of the queue.
+RB24,repeated_failure,Repeated-failure close-out,failure_fraction,"Once the failure fraction is near zero for two windows, close the incident and write a summary."
