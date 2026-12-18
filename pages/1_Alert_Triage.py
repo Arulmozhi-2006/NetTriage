@@ -1,15 +1,15 @@
-
 import streamlit as st
 from datetime import datetime, timedelta
 
 from app.services.triage import create_triage_service
-
+from app.database import initialize_database, save_alert
 
 st.set_page_config(
     page_title="Alert Triage",
     page_icon=":material/notifications_active:",
     layout="wide",
 )
+initialize_database()
 
 
 @st.cache_resource
@@ -133,6 +133,9 @@ if submitted:
 
             service = get_service()
             result = service.analyze(record)
+
+            saved_id = save_alert(record, result)
+            st.caption(f"Saved to Alert History · Record #{saved_id}")
 
             st.divider()
             st.subheader("Analysis Result")

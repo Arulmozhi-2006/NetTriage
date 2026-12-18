@@ -1,0 +1,4 @@
+
+{"case_id":"valid_run007_w002","evidence_id":"RUN007:W002","run_id":"RUN007","window_id":"W002","window_start":"2026-12-07T10:05:00","window_end":"2026-12-07T10:10:00","requests":102,"failures":2,"duration_s":300,"request_rate":0.34,"failure_fraction":0.019608,"request_rate_change":0.023333,"failure_fraction_change":-0.001445}
+{"case_id":"missing_requests_run007_w002","evidence_id":"RUN007:W002","run_id":"RUN007","window_id":"W002","window_start":"2026-12-07T10:05:00","window_end":"2026-12-07T10:10:00","failures":2,"duration_s":300,"request_rate":0.34,"failure_fraction":0.019608,"request_rate_change":0.023333,"failure_fraction_change":-0.001445}
+{"case_id":"missing_request_rate_day17","evidence_id":"RUN017:W004","run_id":"RUN017","window_id":"W004","window_start":"2026-12-07T10:15:00","window_end":"2026-12-07T10:20:00","requests":500,"failures":25,"duration_s":300,"failure_fraction":0.05,"request_rate_change":0.10,"failure_fraction_change":0.02}
