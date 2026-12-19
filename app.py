@@ -29,7 +29,7 @@ def load_triage_service():
 # Sidebar branding
 # --------------------------------------------------
 
-st.sidebar.title(":material/security: NetOps AI")
+st.sidebar.title(":material/security: NetTriage")
 st.sidebar.caption("Network Operations Alert Triage")
 st.sidebar.divider()
 
@@ -163,6 +163,11 @@ navigation_pages = [
         "pages/4_Model_Health.py",
         title="Model Health",
         icon=":material/monitor_heart:",
+    ),
+    st.Page(
+        "pages/5_AI_Copilot.py",
+        title="AI Copilot",
+        icon=":material/auto_awesome:",
     ),
 ]
 

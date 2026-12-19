@@ -5,7 +5,6 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
@@ -61,6 +60,9 @@ class RunbookService:
 
         if self.dense_embeddings.shape[0] != len(self.cards):
             raise ValueError("Dense embedding count mismatch.")
+
+        # Import only when the semantic model needs to be loaded
+        from sentence_transformers import SentenceTransformer
 
         # Load the same SentenceTransformer model used in Day 9
         self.model = SentenceTransformer(metadata["model_name"])

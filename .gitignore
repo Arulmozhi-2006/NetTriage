@@ -1,25 +1,48 @@
+
 # Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
+/.venv/
 
-# Local database
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Local databases
 Data/*.db
 Data/*.sqlite
 Data/*.sqlite3
 
-# Generated inference results
+# Generated inference and integration results
 Output/d13_inference_results.jsonl
+Output/d13_inference_results_before_day20.jsonl
+Output/d18_integration_test.jsonl
 
 # Environment variables and secrets
 .env
 .env.*
 .streamlit/secrets.toml
 
-# IDE files
+# IDE and editor files
 .vscode/
 .idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
+
+# Temporary and backup files
+*.tmp
+*.bak
+app_backup.py
+
+# Local backups
