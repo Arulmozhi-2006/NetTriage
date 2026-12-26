@@ -127,6 +127,8 @@ NetTriage/
 
 - Python 3.12
 - Git
+- Ollama
+- Qwen 2.5 1.5B Instruct model
 - Windows PowerShell or a compatible terminal
 
 ### Clone the repository
@@ -149,6 +151,18 @@ py -3.12 -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
+
+### Set up Ollama for AI Copilot
+
+Install Ollama, then download the required model:
+
+```powershell
+ollama pull qwen2.5:1.5b-instruct
+```
+
+Start the Ollama service before using the AI Copilot feature.
+
+The Ollama model is required only for AI Copilot; the main Alert Triage prediction pipeline does not depend on it.
 
 ## 7. Running the Application
 
